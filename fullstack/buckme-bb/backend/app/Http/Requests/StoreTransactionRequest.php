@@ -12,7 +12,7 @@ class StoreTransactionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,10 @@ class StoreTransactionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "note" => ["string","max:255"],
+            "amount" => ["required","numeric","min:0"],
+            "sender_account_id" => ["required","exists:accounts,id", "different:recipient_account_id"],
+            "recipient_account_id" => ["required","exists:accounts,id", "different:sender_account_id"],        
         ];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreClientRequest;
+use App\Http\Requests\UpdateClientRequest;
 use App\Http\Resources\ClientResource;
 use App\Models\Client;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ class ClientController extends Controller
      */
     public function index()
     {
-        return ClientResource::collection(Client::query()->get());
+        return ClientResource::collection(Client::with("accounts")->get());
     }
 
     /**
@@ -38,7 +39,7 @@ class ClientController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Client $client)
+    public function update(UpdateClientRequest $request, Client $client)
     {
         $data = $request->validated();
         $client->update($data);

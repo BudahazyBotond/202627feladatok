@@ -20,6 +20,7 @@ class ClientResource extends JsonResource
             "birth_date" => $this->birth_date,
             "birth_place" => $this->birth_place,
             "ssn_last_4_digits" => $this->ssn_last_4_digits,
+            "accounts" => AccountResource::collection($this->whenLoaded("accounts"))
         ];
     }
 }

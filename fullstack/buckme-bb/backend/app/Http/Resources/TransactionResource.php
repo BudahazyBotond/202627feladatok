@@ -21,6 +21,8 @@ class TransactionResource extends JsonResource
             "amount" => $this->amount,
             "sender_account_id" => $this->sender_account_id,
             "recipient_account_id" => $this->recipient_account_id,
+            "sender_account" => new AccountResource($this->whenLoaded("senderAccount")),
+            "recipient_account" => new AccountResource($this->whenLoaded("recipientAccount")),
         ];
     }
 }

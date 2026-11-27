@@ -20,6 +20,10 @@ class AccountResource extends JsonResource
             "name" => $this->name,
             "balance" => $this->balance,
             "client_id" => $this->client_id,
+            "client" => new ClientResource($this->whenLoaded("client")),
+            "sent_transactions" => TransactionResource::collection($this->whenLoaded("sentTransactions")),
+            "received_transactions" => TransactionResource::collection($this->whenLoaded("recivedTransactions")),
+
         ];
     }
 }

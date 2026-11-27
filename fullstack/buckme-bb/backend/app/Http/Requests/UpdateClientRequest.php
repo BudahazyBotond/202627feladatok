@@ -23,7 +23,10 @@ class UpdateClientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "name" => ["required","string","max:50"],
+            "birth_date" => ["required","date","regex:/[0-9]{4}-[0-9]{2}-[0-9]{2}/"],
+            "birth_place" => ["required","max:50","string"],
+            "ssn_last_4_digits" => ["required","min:4","max:4", "string"],
         ];
     }
 }

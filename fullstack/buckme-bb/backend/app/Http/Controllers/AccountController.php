@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreAccountRequest;
+use App\Http\Requests\UpdateAccountRequest;
 use App\Http\Resources\AccountResource;
 use App\Models\Account;
 use Illuminate\Http\Request;
@@ -13,13 +15,13 @@ class AccountController extends Controller
      */
     public function index()
     {
-        return AccountResource::collection(Account::query()->get());
+        return AccountResource::collection(Account::with("client","sentTransactions","recivedTransactions")->get());
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreAccountRequest $request)
     {
         $data = $request->validated();
         $account = Account::create($data);
@@ -37,7 +39,7 @@ class AccountController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Account $account)
+    public function update(UpdateAccountRequest $request, Account $account)
     {
         $data = $request->validated();
         $account->update($data);

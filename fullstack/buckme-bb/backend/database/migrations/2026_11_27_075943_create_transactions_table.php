@@ -4,6 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+use function Illuminate\Support\now;
+
 return new class extends Migration
 {
     /**
@@ -13,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->dateTime("transaction_at");
+            $table->timestamp("transaction_at")->default(now());
             $table->string("note",255)->nullable();
             $table->decimal("amount");
             $table->foreignId("sender_account_id")->constrained("accounts","id");
