@@ -12,7 +12,7 @@ class StoreClientRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,10 @@ class StoreClientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "name" => ["required","string","max:50"],
+            "birth_date" => ["required","date","regex:/[0-9]{4}-[0-9]{2}-[0-9]{2}/"],
+            "birth_place" => ["required"],
+            "ssn_last_4_digits" => ["required"],
         ];
     }
 }

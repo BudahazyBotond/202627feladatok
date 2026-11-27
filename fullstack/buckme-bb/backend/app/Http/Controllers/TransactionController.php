@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\TransactionResource;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        //
+        return TransactionResource::collection(Transaction::query()->get());
     }
 
     /**
@@ -20,7 +21,9 @@ class TransactionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validated();
+        $transaction = Transaction::create($data);
+        return new TransactionResource($transaction);
     }
 
     /**

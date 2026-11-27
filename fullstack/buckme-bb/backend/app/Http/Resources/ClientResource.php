@@ -17,8 +17,8 @@ class ClientResource extends JsonResource
         return [
             "id" => $this->id,
             "name" => $this->name,
-            "birth_place" => $this->birth_place,
             "birth_date" => $this->birth_date,
+            "birth_place" => $this->birth_place,
             "ssn_last_4_digits" => $this->ssn_last_4_digits,
         ];
     }

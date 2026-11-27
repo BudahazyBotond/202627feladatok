@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\AccountResource;
 use App\Models\Account;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class AccountController extends Controller
      */
     public function index()
     {
-        //
+        return AccountResource::collection(Account::query()->get());
     }
 
     /**
@@ -20,7 +21,9 @@ class AccountController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validated();
+        $account = Account::create($data);
+        return new AccountResource($account);
     }
 
     /**
@@ -28,7 +31,7 @@ class AccountController extends Controller
      */
     public function show(Account $account)
     {
-        //
+        return new AccountResource($account);
     }
 
     /**
@@ -36,7 +39,9 @@ class AccountController extends Controller
      */
     public function update(Request $request, Account $account)
     {
-        //
+        $data = $request->validated();
+        $account->update($data);
+        return new AccountResource($account);
     }
 
     /**
@@ -44,6 +49,7 @@ class AccountController extends Controller
      */
     public function destroy(Account $account)
     {
-        //
+        $account->delete()
+            ?response()->noContent():abort(500);
     }
 }

@@ -40,7 +40,9 @@ class ClientController extends Controller
      */
     public function update(Request $request, Client $client)
     {
-        $data = $request
+        $data = $request->validated();
+        $client->update($data);
+        return new ClientResource($client);
     }
 
     /**
@@ -48,6 +50,7 @@ class ClientController extends Controller
      */
     public function destroy(Client $client)
     {
-        //
+        return $client->delete()
+            ?response()->noContent():abort(500);
     }
 }
