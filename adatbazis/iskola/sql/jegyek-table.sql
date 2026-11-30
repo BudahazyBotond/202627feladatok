@@ -1,4 +1,4 @@
-DROP DATABASE IF EXISTS `jegyek`;
+DROP TABLE IF EXISTS `jegyek`;
 CREATE TABLE `jegyek`(
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `tantargy_id` INT,
