@@ -1,4 +1,5 @@
-CREATE OR REPLACE TABLE `tantargyak`(
+DROP TABLE IF EXISTS `tantargyak`;
+CREATE TABLE `tantargyak`(
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `nev` VARCHAR(25) NOT NULL
 );

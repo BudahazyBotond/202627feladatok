@@ -1,5 +1,6 @@
 -- 10. feladat
-CREATE OR REPLACE VIEW `jegyeim` AS 
+DROP VIEW IF EXISTS `jegyeim`;
+CREATE VIEW `jegyeim` AS 
     SELECT *
     FROM `jegyek`
     WHERE `diak` = SUBSTRING_INDEX(USER(),"@",1); 
