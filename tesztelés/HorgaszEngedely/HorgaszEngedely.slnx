@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="HorgaszEngedely/HorgaszEngedely.csproj" />
+  <Project Path="HorgaszEngedelyLIB/HorgaszEngedelyLIB.csproj" />
+  <Project Path="HorgaszEngedelyTests/HorgaszEngedelyTests.csproj" />
+</Solution>

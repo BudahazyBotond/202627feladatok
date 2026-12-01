@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Api/Api.csproj" />
+  <Project Path="Borvidek/Borvidek.csproj" />
+  <Project Path="Common/Common.csproj" />
+  <Project Path="GUIClient/GUIClient.csproj" />
+</Solution>
