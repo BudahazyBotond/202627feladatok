@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('passes', function (Blueprint $table) {
             $table->id();
+            $table->string("country")->default("global");
+            $table->;
             $table->timestamps();
         });
     }
