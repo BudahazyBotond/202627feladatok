@@ -13,8 +13,11 @@ return new class extends Migration
     {
         Schema::create('passes', function (Blueprint $table) {
             $table->id();
-            $table->string("country")->default("global");
-            $table->;
+            $table->string("country",50)->default("global");
+            $table->float("valid_hours");
+            $table->string("country_desc",100);
+            $table->string("flag_img",50);
+            $table->string("country_img",50);
             $table->timestamps();
         });
     }
