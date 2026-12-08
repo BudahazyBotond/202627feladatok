@@ -14,8 +14,12 @@ return new class extends Migration
         Schema::create('passes', function (Blueprint $table) {
             $table->id();
             $table->enum("scope",["global","one_country"]);
-            $table->foreignId("country_id")->constrained("countries","id");
+            $table->foreignId("country_id")->nullable()->constrained("countries","id")->nullOnDelete();
             $table->enum("pass_type",["flexi","continuous"]);
+            $table->integer("travel_days");
+            $table->integer("validity_months")->nullable();
+            $table->string("description",255)->nullable();
+            $table->string("image",50)->nullable();
             $table->timestamps();
         });
     }
