@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Gyogyfurdo/Gyogyfurdo.csproj" />
+  <Project Path="Gyogyfurdo_API/Gyogyfurdo_API.csproj" />
+  <Project Path="Gyogyfurdo_lib/Gyogyfurdo_lib.csproj" />
+  <Project Path="Gyogyfurdo_WPF/Gyogyfurdo_WPF.csproj" Id="c7db2abc-7c3b-4873-b80a-84551a140530" />
+</Solution>
