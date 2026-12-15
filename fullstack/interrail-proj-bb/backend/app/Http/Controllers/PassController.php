@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePassRequest;
 use App\Http\Requests\UpdatePassRequest;
+use App\Http\Resources\PassResource;
 use App\Models\Pass;
 
 class PassController extends Controller
@@ -13,7 +14,7 @@ class PassController extends Controller
      */
     public function index()
     {
-        //
+        return PassResource::collection(Pass::with("country", "prices")->get());
     }
 
     /**
@@ -21,7 +22,9 @@ class PassController extends Controller
      */
     public function store(StorePassRequest $request)
     {
-        //
+        $data = $request->validated();
+        $pass = Pass::create($data);
+        return new PassResource($pass);
     }
 
     /**
@@ -29,7 +32,7 @@ class PassController extends Controller
      */
     public function show(Pass $pass)
     {
-        //
+        return new PassResource($pass);
     }
 
     /**
@@ -37,7 +40,9 @@ class PassController extends Controller
      */
     public function update(UpdatePassRequest $request, Pass $pass)
     {
-        //
+        $data = $request->validated();
+        $pass->update($data);
+        return new PassResource($pass);
     }
 
     /**
@@ -45,6 +50,7 @@ class PassController extends Controller
      */
     public function destroy(Pass $pass)
     {
-        //
+        return $pass->delete()
+            ? response()->noContent() : abort(500);
     }
 }

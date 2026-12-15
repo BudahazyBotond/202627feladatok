@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePriceRequest;
 use App\Http\Requests\UpdatePriceRequest;
+use App\Http\Resources\PriceResource;
 use App\Models\Price;
 
 class PriceController extends Controller
@@ -13,7 +14,7 @@ class PriceController extends Controller
      */
     public function index()
     {
-        //
+        return PriceResource::collection(Price::with("pass")->get());
     }
 
     /**
@@ -21,7 +22,9 @@ class PriceController extends Controller
      */
     public function store(StorePriceRequest $request)
     {
-        //
+        $data = $request->validated();
+        $price = Price::create($data);
+        return new PriceResource($price);
     }
 
     /**
@@ -29,7 +32,7 @@ class PriceController extends Controller
      */
     public function show(Price $price)
     {
-        //
+        return new PriceResource($price);
     }
 
     /**
@@ -37,7 +40,9 @@ class PriceController extends Controller
      */
     public function update(UpdatePriceRequest $request, Price $price)
     {
-        //
+        $data = $request->validated();
+        $price->update($data);
+        return new PriceResource($price);
     }
 
     /**
@@ -45,6 +50,7 @@ class PriceController extends Controller
      */
     public function destroy(Price $price)
     {
-        //
+        return $price->delete()
+            ? response()->noContent() : abort(500);
     }
 }
