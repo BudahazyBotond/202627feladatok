@@ -42,7 +42,18 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+*140a33 - deep blue
+*ffffff - white
+*febc22 - yellow
+*f8f8f9 - light gray
+*/
+
 :root {
+  --interrail-deep-blue: #140a33;
+  --interrail-white: #ffffff;
+  --interrail-yellow: #febc22;
+  --interrail-light-gray: #f8f8f9;
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
