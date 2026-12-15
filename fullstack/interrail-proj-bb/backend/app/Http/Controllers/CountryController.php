@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCountryRequest;
 use App\Http\Requests\UpdateCountryRequest;
+use App\Http\Resources\CountryResource;
 use App\Models\Country;
 
 class CountryController extends Controller
@@ -13,7 +14,7 @@ class CountryController extends Controller
      */
     public function index()
     {
-        //
+        return CountryResource::collection(Country::with("passes")->get());
     }
 
     /**
@@ -21,7 +22,9 @@ class CountryController extends Controller
      */
     public function store(StoreCountryRequest $request)
     {
-        //
+        $data = $request->validated();
+        $country = Country::create($data);
+        return new CountryResource($country);
     }
 
     /**
@@ -29,7 +32,7 @@ class CountryController extends Controller
      */
     public function show(Country $country)
     {
-        //
+        return new CountryResource($country);
     }
 
     /**
@@ -37,7 +40,9 @@ class CountryController extends Controller
      */
     public function update(UpdateCountryRequest $request, Country $country)
     {
-        //
+        $data = $request->validated();
+        $country->update($data);
+        return new CountryResource($country);
     }
 
     /**
@@ -45,6 +50,7 @@ class CountryController extends Controller
      */
     public function destroy(Country $country)
     {
-        //
+        return $country->delete()
+            ? response()->noContent() : abort(500);
     }
 }

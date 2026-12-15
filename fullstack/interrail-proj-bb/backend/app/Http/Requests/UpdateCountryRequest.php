@@ -12,7 +12,7 @@ class UpdateCountryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,12 @@ class UpdateCountryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "name" => ["required", "string", "max:100"],
+            "category" => ["required", "string", "min:1", "max:1", "in:A,B,C,D,E,F,G"],
+            "description" => ["nullable", "string", "max:255"],
+            "flag_image" => ["nullable", "string", "max:255"],
+            "hero_image" => ["nullable", "string", "max:255"],
+            "is_region" => ["boolean"],
         ];
     }
 }
