@@ -17,6 +17,7 @@ return new class extends Migration
             $table->char("category",1);
             $table->string("description",255)->nullable();
             $table->string("flag_image",255)->nullable();
+            $table->string("terrain_image",255)->nullable();
             $table->string("hero_image",255)->nullable();
             $table->boolean("is_region")->default(false);
             $table->timestamps();
