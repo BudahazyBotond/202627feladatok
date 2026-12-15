@@ -12,7 +12,7 @@ class UpdatePriceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,10 @@ class UpdatePriceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "pass_id" => ["required", "integer", "exists:passes,id"],
+            "travel_class" => ["required", "string", "in:first,second"],
+            "age_group" => ["required", "string", "in:adult,senior,youth,twin"],
+            "price" => ["required", "numeric", "min:0"],
         ];
     }
 }

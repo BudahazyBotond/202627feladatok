@@ -12,7 +12,7 @@ class UpdatePassRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,13 @@ class UpdatePassRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "scope" => ["required", "string", "in:global,one_country"],
+            "country_id" => ["nullable", "integer", "exists:countries,id"],
+            "pass_type" => ["required", "string", "in:flexi,continuous"],
+            "travel_days" => ["required", "integer", "min:1"],
+            "validity_months" => ["nullable", "integer", "min:1"],
+            "description" => ["nullable", "string", "max:255"],
+            "image" => ["nullable", "string", "max:50"],
         ];
     }
 }
